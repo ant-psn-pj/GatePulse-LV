@@ -87,6 +87,12 @@ const I18N = {
     welcomeWarn: '提示：各 Gate 的曲目游玩条件仅从对应 Gate 实装日之后开始计入，更早版本打过的曲子不算。',
     welcomeFullGuide: '查看完整说明',
     welcomeOk: '知道了，开始使用',
+    spoilerKicker: 'SPOILER WARNING',
+    spoilerHiddenDesc: 'ORIGIN ～ VERSE 全 10 个 Gate 通关后的隐藏内容（含剧透）',
+    spoilerShownDesc: '当前正在显示 11~13 号隐藏 Gate（含剧透）',
+    spoilerRevealBtn: (n) => `展开隐藏 Gate (${n})`,
+    spoilerHideBtn: '收起隐藏 Gate',
+    clearedAllDone: '全部 Gate 已通关！',
   },
   'zh-TW': {
     pageTitle: 'GatePulse LV',
@@ -173,6 +179,12 @@ const I18N = {
     welcomeWarn: '提示：各 Gate 的指定樂曲條件僅從對應 Gate 實裝日之後開始計算，實裝前的舊紀錄不計入。',
     welcomeFullGuide: '查看完整說明',
     welcomeOk: '知道了，開始使用',
+    spoilerKicker: 'SPOILER WARNING',
+    spoilerHiddenDesc: 'ORIGIN ～ VERSE 全 10 個 Gate 通關後的隱藏內容（含劇透）',
+    spoilerShownDesc: '目前正在顯示 11~13 號隱藏 Gate（含劇透）',
+    spoilerRevealBtn: (n) => `展開隱藏 Gate (${n})`,
+    spoilerHideBtn: '收合隱藏 Gate',
+    clearedAllDone: '全部 Gate 已通關！',
   },
   en: {
     pageTitle: 'GatePulse LV',
@@ -259,6 +271,12 @@ const I18N = {
     welcomeWarn: 'Note: Song-play conditions only count plays made on or after each Gate\'s release date.',
     welcomeFullGuide: 'Full Guide',
     welcomeOk: 'Got it',
+    spoilerKicker: 'SPOILER WARNING',
+    spoilerHiddenDesc: 'Hidden Gates unlocked after clearing ORIGIN–VERSE (contains spoilers)',
+    spoilerShownDesc: 'Showing hidden Gates 11–13 (spoilers visible)',
+    spoilerRevealBtn: (n) => `Reveal Hidden Gates (${n})`,
+    spoilerHideBtn: 'Hide Spoilers',
+    clearedAllDone: 'All Gates Cleared!',
   },
   ja: {
     pageTitle: 'GatePulse LV',
@@ -346,6 +364,12 @@ const I18N = {
     welcomeWarn: '注意：楽曲プレイ系の条件は、各ゲートの実装日以降のプレイのみ集計対象です。',
     welcomeFullGuide: '詳しい使い方を見る',
     welcomeOk: '確認して始める',
+    spoilerKicker: 'SPOILER WARNING',
+    spoilerHiddenDesc: 'ORIGIN〜VERSE 全10ゲートクリア後の隠し要素（ネタバレ注意）',
+    spoilerShownDesc: '隠しゲート（11〜13）を表示中',
+    spoilerRevealBtn: (n) => `隠しゲートを表示 (${n})`,
+    spoilerHideBtn: '隠しゲートを隠す',
+    clearedAllDone: '全ゲートクリア達成！',
   },
 };
 
@@ -374,6 +398,7 @@ const state = {
   filter: 'all',
   search: '',
   hideDone: false,
+  showSpoilers: localStorage.getItem('lv_show_spoilers') === '1',
   openGates: new Set(['origin']),
 };
 
@@ -526,14 +551,19 @@ function getGateProgress(gate) {
   return { total, done, cleared, clearMark, ready };
 }
 
+function getActiveGates() {
+  return state.showSpoilers ? state.gates : state.gates.filter((g) => !g.spoiler);
+}
+
 function updateDashboard() {
-  const totalGates = state.gates.length;
+  const activeGates = getActiveGates();
+  const totalGates = activeGates.length;
   let clearedGates = 0;
   let readyGates = 0;
   let totalConds = 0;
   let doneConds = 0;
 
-  for (const g of state.gates) {
+  for (const g of activeGates) {
     const p = getGateProgress(g);
     if (p.cleared) clearedGates += 1;
     if (p.ready) readyGates += 1;
@@ -649,9 +679,12 @@ function render() {
   updateSaveBar();
 
   const query = state.search.trim();
-  const cards = [];
+  const mainCards = [];
+  const spoilerCards = [];
+  const spoilerCount = state.gates.filter((g) => g.spoiler).length;
 
   for (const gate of state.gates) {
+    if (gate.spoiler && !state.showSpoilers) continue;
     const p = getGateProgress(gate);
 
     if (state.filter === 'uncleared' && p.cleared) continue;
@@ -711,7 +744,7 @@ function render() {
       ? `<ul class="notes-box">${notesList.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`
       : '';
 
-    cards.push(`
+    const cardHtml = `
       <article class="gate-card ${isOpen ? 'open' : ''} ${p.cleared ? 'is-cleared' : ''}" style="--gate-accent: ${gate.accent}" data-gate-id="${gate.id}">
         <div class="gate-header" data-action="toggle-open" data-gate-id="${gate.id}">
           <div class="gate-header-main">
@@ -767,12 +800,33 @@ function render() {
           </div>
         </div>
       </article>
-    `);
+    `;
+    if (gate.spoiler) spoilerCards.push(cardHtml);
+    else mainCards.push(cardHtml);
   }
 
-  els.gateList.innerHTML = cards.length
-    ? cards.join('')
-    : `<div class="empty-state">${escapeHtml(t('emptyList'))}</div>`;
+  const curtainHtml = spoilerCount
+    ? `<div class="spoiler-curtain">
+         <div class="spoiler-curtain-text">
+           <span class="spoiler-kicker">${escapeHtml(t('spoilerKicker'))}</span>
+           <span class="spoiler-desc">${escapeHtml(state.showSpoilers ? t('spoilerShownDesc') : t('spoilerHiddenDesc'))}</span>
+         </div>
+         <button type="button" class="spoiler-toggle-btn ${state.showSpoilers ? 'is-open' : ''}" data-action="toggle-spoilers">
+           ${escapeHtml(state.showSpoilers ? t('spoilerHideBtn') : t('spoilerRevealBtn', spoilerCount))}
+         </button>
+       </div>`
+    : '';
+
+  const combined = [...mainCards];
+  if (curtainHtml && (!query || state.showSpoilers)) {
+    combined.push(curtainHtml);
+  }
+  combined.push(...spoilerCards);
+
+  els.gateList.innerHTML =
+    mainCards.length || spoilerCards.length
+      ? combined.join('')
+      : `<div class="empty-state">${escapeHtml(t('emptyList'))}</div>`;
 }
 
 async function commitProgress() {
@@ -976,6 +1030,13 @@ els.gateList.addEventListener('click', (e) => {
   if (!target) return;
 
   const action = target.dataset.action;
+
+  if (action === 'toggle-spoilers') {
+    state.showSpoilers = !state.showSpoilers;
+    localStorage.setItem('lv_show_spoilers', state.showSpoilers ? '1' : '0');
+    render();
+    return;
+  }
 
   if (action === 'toggle-gate') {
     e.stopPropagation();
