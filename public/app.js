@@ -2,7 +2,9 @@
 
 const I18N = {
   zh: {
-    pageTitle: 'GatePulse LV',
+    appName: '门门乐',
+    appDesc: 'CHUNITHM Linked VERSE\n解禁条件与通关进度记录工具',
+    pageTitle: '门门乐 - GatePulse LV',
     langLabel: '日本語',
     guideTitle: '使用说明',
     backTop: '回到顶部',
@@ -95,7 +97,9 @@ const I18N = {
     clearedAllDone: '全部 Gate 已通关！',
   },
   'zh-TW': {
-    pageTitle: 'GatePulse LV',
+    appName: '門門樂',
+    appDesc: 'CHUNITHM Linked VERSE\n解禁條件與通關進度紀錄工具',
+    pageTitle: '門門樂 - GatePulse LV',
     guideTitle: '使用說明',
     backTop: '回到頂部',
     syncBtn: '同步 NET',
@@ -187,6 +191,8 @@ const I18N = {
     clearedAllDone: '全部 Gate 已通關！',
   },
   en: {
+    appName: 'GatePulse LV',
+    appDesc: 'CHUNITHM Linked VERSE\nLocal gate progress tracker',
     pageTitle: 'GatePulse LV',
     guideTitle: 'User Guide',
     backTop: 'Back to top',
@@ -279,6 +285,8 @@ const I18N = {
     clearedAllDone: 'All Gates Cleared!',
   },
   ja: {
+    appName: 'GatePulse LV',
+    appDesc: 'CHUNITHM Linked VERSE\nゲート解禁条件・進捗管理ツール',
     pageTitle: 'GatePulse LV',
     langLabel: '中文',
     guideTitle: '使い方',

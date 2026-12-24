@@ -2,7 +2,8 @@
 
 const GUIDE_DATA = {
   zh: {
-    pageTitle: 'GatePulse LV - 使用说明',
+    appName: '门门乐',
+    pageTitle: '门门乐 - 使用说明',
     guideTitle: '使用说明',
     backHome: '返回',
     langLabel: '日本語',
@@ -71,7 +72,8 @@ const GUIDE_DATA = {
     ],
   },
   'zh-TW': {
-    pageTitle: 'GatePulse LV - 使用說明',
+    appName: '門門樂',
+    pageTitle: '門門樂 - 使用說明',
     guideTitle: '使用說明',
     backHome: '返回',
     copyrightNotice:
@@ -139,6 +141,7 @@ const GUIDE_DATA = {
     ],
   },
   en: {
+    appName: 'GatePulse LV',
     pageTitle: 'GatePulse LV - User Guide',
     guideTitle: 'User Guide',
     backHome: 'Back',
@@ -207,6 +210,7 @@ const GUIDE_DATA = {
     ],
   },
   ja: {
+    appName: 'GatePulse LV',
     pageTitle: 'GatePulse LV - 使い方',
     guideTitle: '使い方',
     backHome: '戻る',

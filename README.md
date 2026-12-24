@@ -125,7 +125,7 @@ Licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)**. Free f
 
 ## 中文
 
-一个轻量、零依赖的本地 Web 工具，用于记录 **CHUNITHM** 各 Gate 的解禁条件与 Clear 进度。支持手机端远程访问（局域网 / Tailscale 等）、四语言切换（`English` / `简体中文` / `繁體中文` / `日本語`）、CHUNITHM-NET 增量同步以及 Wiki 缓和状态检测。
+**门门乐（GatePulse LV）** 是一个轻量、零依赖的本地 Web 工具，用于记录 **CHUNITHM** 各 Gate 的解禁条件与 Clear 进度。支持手机端远程访问（局域网 / Tailscale 等）、四语言切换（`English` / `简体中文` / `繁體中文` / `日本語`）、CHUNITHM-NET 增量同步以及 Wiki 缓和状态检测。
 
 ### 主要功能
 
