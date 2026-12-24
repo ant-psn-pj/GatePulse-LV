@@ -1,0 +1,16 @@
+{
+  "name": "gatepulse-lv",
+  "version": "1.1.0",
+  "author": "ant-psn-pj",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "GatePulse LV - 非官方本地解禁条件与 Gate Clear 进度统计工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node lib/chuni-sync.js",
+    "check-wiki": "node lib/wiki-sync.js"
+  },
+  "engines": {
+    "node": ">=18.14.0"
+  }
+}

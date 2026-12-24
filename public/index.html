@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffca28" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>GatePulse LV</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="manifest" href="/manifest.webmanifest?v=2" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>GatePulse LV</h1>
+        <div class="hero-utils">
+          <a href="/guide.html" class="icon-btn" id="guideBtn" aria-label="使用说明" title="使用说明">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </a>
+          <select class="lang-select" id="langSelect" aria-label="Language">
+            <option value="zh">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="hero-sync-bar">
+        <button type="button" class="net-sync-btn" id="chuniSyncBtn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span class="net-sync-label">同步 NET</span>
+        </button>
+        <button type="button" class="wiki-sync-btn" id="wikiRefreshBtn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="wiki-sync-label" data-i18n="checkWiki">同步 Wiki</span>
+        </button>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="stat-label" data-i18n="statGateClear">Gate Clear</span>
+            <span class="stat-value" id="clearedCount">0 / 10</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill gate-fill" id="clearedBar" style="width: 0%"></div>
+          </div>
+          <div class="stat-sub" id="clearedSub">全 10 个 Gate Clear 后解锁隐藏要素</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="stat-label" data-i18n="statCondProgress">解禁条件进度</span>
+            <span class="stat-value" id="condCount">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill cond-fill" id="condBar" style="width: 0%"></div>
+          </div>
+          <div class="stat-sub" id="readySub">0 / 10 个 Gate 条件已齐</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与搜索">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="搜索 Gate、曲名、作曲者（如 怒槌 / Kai / 定番）..."
+          autocomplete="off"
+        />
+        <button type="button" class="clear-search" id="clearSearch" hidden aria-label="清空搜索">×</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" role="tablist">
+          <button type="button" class="pill active" data-filter="all" data-i18n="filterAll">全部</button>
+          <button type="button" class="pill" data-filter="uncleared" data-i18n="filterUncleared">未Clear</button>
+          <button type="button" class="pill" data-filter="incomplete" data-i18n="filterIncomplete">条件未齐</button>
+          <button type="button" class="pill" data-filter="cleared" data-i18n="filterCleared">已Clear</button>
+        </div>
+
+        <label class="toggle-chip">
+          <input type="checkbox" id="hideDoneToggle" />
+          <span data-i18n="hideDone">隐藏已完成条件</span>
+        </label>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button" class="text-btn" id="expandAllBtn" data-i18n="expandAll">全部展开</button>
+        <button type="button" class="text-btn" id="collapseAllBtn" data-i18n="collapseAll">全部收起</button>
+      </div>
+    </section>
+
+    <div id="wikiNotice" class="wiki-notice" hidden></div>
+
+    <main id="gateList" class="gate-list" aria-live="polite">
+      <div class="loading">加载数据中...</div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button type="button" class="ghost-btn" id="exportBtn" data-i18n="exportBackup">导出备份</button>
+        <button type="button" class="ghost-btn" id="importBtn" data-i18n="importBackup">导入备份</button>
+        <button type="button" class="ghost-btn danger" id="resetBtn" data-i18n="resetAll">重置全部</button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+      </div>
+      <p class="footer-note">
+        <a href="https://github.com/ant-psn-pj" target="_blank" rel="noreferrer">GitHub (@ant-psn-pj)</a>
+        <span> · </span>
+        <span data-i18n="sourcePrefix">数据来源：</span>
+        <a href="https://wikiwiki.jp/chunithmwiki/Linked%20VERSE#unlock_origin" target="_blank" rel="noreferrer">
+          CHUNITHM Wiki (Linked VERSE)
+        </a>
+        <span data-i18n="sourceSuffix"> · Mate 稼动时点全部 Gate Linked LEVEL 已缓和至 I</span>
+      </p>
+      <div class="legal-box">
+        <p class="legal-line" data-i18n="copyrightNotice">
+          版权声明：CHUNITHM、CHUNITHM-NET、Aime、SEGA ID 及相关名称与商标的权利归 ©SEGA 所有。
+        </p>
+        <p class="legal-line" data-i18n="disclaimerNotice">
+          免责声明：本工具为个人非官方本地进度管理工具，与株式会社セガ（SEGA）无任何关联。仅供个人本地使用，因使用本工具或外部服务规格变更产生的一切后果由使用者自行承担。
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="save-bar" id="saveBar" hidden>
+    <span class="save-bar-text" id="saveBarText">有 0 项未保存更改</span>
+    <div class="save-bar-actions">
+      <button type="button" class="save-discard-btn" id="discardBtn" data-i18n="discardChanges">放弃</button>
+      <button type="button" class="save-commit-btn" id="saveBtn" data-i18n="saveChanges">保存</button>
+    </div>
+  </div>
+
+  <button type="button" class="back-top-btn" id="backTopBtn" aria-label="回到顶部" title="回到顶部" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <div class="modal-backdrop" id="welcomeModal" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="welcomeTitle">欢迎使用 GatePulse LV</h2>
+      </div>
+      <div class="modal-body" id="welcomeBody"></div>
+      <div class="modal-actions">
+        <a href="/guide.html" class="modal-link-btn" id="welcomeGuideLink">查看完整说明</a>
+        <button type="button" class="modal-ok-btn" id="welcomeOkBtn">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

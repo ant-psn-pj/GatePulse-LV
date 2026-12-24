@@ -1,0 +1,8 @@
+secret.json
+data/progress.json
+data/progress.json.tmp
+data/wiki-cache.json
+data/wiki-cache.json.tmp
+node_modules/
+.DS_Store
+.agents/
