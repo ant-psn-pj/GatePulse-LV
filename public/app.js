@@ -82,7 +82,7 @@ const I18N = {
     welcomeTitle: '使用说明 · 首次使用提示',
     welcomeItems: [
       '点击 Gate 卡片展开条件列表，勾选条件或课题曲区通关状态后，点击底部悬浮条的「保存」才会正式写入本地。',
-      '自动同步（同步 NET）能取得的信息有限：受 CHUNITHM-NET 限制，仅能读取最近 50 曲游玩记录（需 Standard Course）、段位「帯」与称号，无法识别选曲文件夹（AMAZON / VERSE）、全国対戦（SUN）、Team Course、Avatar 或地图完走进度，因此仅作为辅助工具，未覆盖项需手动勾选。',
+      '自动同步（同步 NET）能取得的信息有限：受 CHUNITHM-NET 限制，仅能读取最近 50 曲游玩记录（需 Standard Course）与称号，无法可靠识别段位「帯」（AIR）、选曲文件夹（AMAZON / VERSE）、全国対戦（SUN）、Team Course、Avatar 或地图完走进度，因此仅作为辅助工具，未覆盖项需手动勾选。',
       '同步严格采用只增不删原则，绝不会覆盖你已有的手动勾选或历史自动勾选；画面上以「手动 / 自动」标签区分来源。',
       '切勿将本地密钥文件或个人进度上传到公开网络；可随时点右上角「?」查看完整说明。',
     ],
@@ -176,7 +176,7 @@ const I18N = {
     welcomeTitle: '使用說明 · 首次使用提示',
     welcomeItems: [
       '點擊 Gate 卡片展開條件清單，勾選條件或課題曲區通關狀態後，點擊底部懸浮列的「儲存」才會正式寫入本機。',
-      '自動同步（同步 NET）能取得的資訊有限：受 CHUNITHM-NET 限制，僅能讀取最近 50 首遊玩紀錄（須 Standard Course）、段位「帶」與稱號，無法辨識選曲資料夾（AMAZON／VERSE）、全國對戰（SUN）、Team Course、虛擬形象或地圖完走進度，因此僅作輔助，其餘項目請手動勾選。',
+      '自動同步（同步 NET）能取得的資訊有限：受 CHUNITHM-NET 限制，僅能讀取最近 50 首遊玩紀錄（須 Standard Course）與稱號，無法可靠辨識段位「帶」（AIR）、選曲資料夾（AMAZON／VERSE）、全國對戰（SUN）、Team Course、虛擬形象或地圖完走進度，因此僅作輔助，其餘項目請手動勾選。',
       '同步嚴格採用只增不減原則，絕不覆蓋既有的手動勾選或歷史自動勾選；畫面上以「手動／自動」標籤區分來源。',
       '切勿將本機登入設定檔或個人進度上傳至公開網路；隨時可點右上角「?」查看完整說明。',
     ],
@@ -270,7 +270,7 @@ const I18N = {
     welcomeTitle: 'Welcome to GatePulse LV',
     welcomeItems: [
       'Tap any Gate card to view and check off conditions. Changes stay as a draft until you tap "Save" on the bottom bar.',
-      'Auto-sync ("Sync NET") has limited coverage: CHUNITHM-NET only exposes the latest 50 playlog entries (Standard Course required), Class Band, and Titles. It cannot detect Favorites/Recommended folder picks (AMAZON / VERSE), National Battle (SUN), Team Course, Avatar parts, or Map clears — treat it as an assistant and check remaining items manually.',
+      'Auto-sync ("Sync NET") has limited coverage: CHUNITHM-NET only exposes the latest 50 playlog entries (Standard Course required) and Titles. It cannot reliably detect Class Band completion date (AIR), Favorites/Recommended folder picks (AMAZON / VERSE), National Battle (SUN), Team Course, Avatar parts, or Map clears — treat it as an assistant and check remaining items manually.',
       'Auto-sync is strictly additive and will never overwrite manual checks or earlier auto checks. Items are tagged as "Manual" or "Auto".',
       'Never upload your local credential file or progress file publicly. Tap "?" in the top-right anytime for the full guide.',
     ],
@@ -365,7 +365,7 @@ const I18N = {
     welcomeTitle: '使い方ガイド（初回表示）',
     welcomeItems: [
       'ゲートを開いて条件やクリア状態を切り替えた後、画面下部のバーで「保存」を押すと確定します。',
-      'NET自動同期で取得できる情報には制限があります：CHUNITHM-NETの仕様上、直近50曲のプレイ履歴（スタンダードコース必要）・帯・称号のみ判定可能で、選曲フォルダ（AMAZON／VERSE）、全国対戦（SUN）、チームコース、アバター、マップ完走は自動判定できません。補助機能として使い、対象外は手動でチェックしてください。',
+      'NET自動同期で取得できる情報には制限があります：CHUNITHM-NETの仕様上、直近50曲のプレイ履歴（スタンダードコース必要）・称号のみ判定可能で、クラス認定の帯（AIR）・選曲フォルダ（AMAZON／VERSE）、全国対戦（SUN）、チームコース、アバター、マップ完走は自動判定できません。補助機能として使い、対象外は手動でチェックしてください。',
       '同期は追記専用のため、既存の手動チェックや過去の自動チェックを上書き・解除することはありません（手動／自動タグで区別）。',
       'ローカル認証ファイルや進捗ファイルを公開環境へアップロードしないでください。右上の「?」からいつでも詳細を確認できます。',
     ],

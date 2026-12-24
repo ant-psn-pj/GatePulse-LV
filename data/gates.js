@@ -100,19 +100,19 @@ const GATES = [
     accessCardSummaryJa: 'クラス認定における任意1クラスの全てのコースを完走（帯を獲得）',
     accessCardSummaryEn: 'Clear all courses in any single Class in Class Certification (obtain a Class Band)',
     accessCardNotes: [
-      '实际判定条件为是否获得段位「帯」，因此 CLASS EXTRA 不计入判定对象。',
+      '需在 2025/8/7 之后于クラス認定中完走同一 Class 内的全部 Course（实际判定为获得段位「帯」，CLASS EXTRA 不计入）。',
       '获得过一次 Access Card 后，即使之后帯脱落也不会被收回。',
     ],
     accessCardNotesTw: [
-      '實際判定依據為是否取得段位「帶」，因此 CLASS EXTRA 不列入判定。',
+      '須於 2025/8/7 之後在段位認定中完走同一 Class 內的全部組曲（實際判定依據為取得段位「帶」，CLASS EXTRA 不列入判定）。',
       '只要達成過一次，之後即使段位帶消失也不會收回 Access Card。',
     ],
     accessCardNotesJa: [
-      '判定条件は「帯の獲得有無」のため、CLASS EXTRAは判定対象外。',
+      '2025/8/7以降にクラス認定で同CLASS内のコースを全てクリア（判定条件は「帯の獲得有無」、CLASS EXTRAは対象外）。',
       '一度条件を満たせば、その後に帯が外れてもアクセスカードは剥奪されない。',
     ],
     accessCardNotesEn: [
-      'Checked by whether you hold a Class Band — CLASS EXTRA does not award a band and does not count.',
+      'Clear all courses within the same Class on or after 2025/8/7 (checked by Class Band; CLASS EXTRA does not count).',
       'Once unlocked, losing your band later will not revoke the Access Card.',
     ],
     conditions: [

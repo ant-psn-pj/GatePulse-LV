@@ -37,8 +37,8 @@ const GUIDE_DATA = {
         items: [
           '「同步 NET」仅在你手动点击按钮时触发，不会在后台定时轮询。',
           '请注意：自动同步能够取得的信息非常有限——CHUNITHM-NET 仅保留最近 50 曲游玩记录（需 Standard Course）且不记录选曲路径与对战模式，因此「同步 NET」仅作辅助工具，不能替代全部手动记录。',
-          '可自动识别：ORIGIN 30 曲（2025/7/16 后游玩）、PARADISE 5 位作曲者曲目（2025/11/27 后游玩）、各 Gate 课题曲 Clear、AIR 段位「帯」、STAR 银称号「ポートレイトマフィア」。',
-          '无法自动识别（必须手动勾选）：AMAZON（需从「お気に入り」选曲）、VERSE（需从「定番のヒット曲」选曲）、SUN（需在全国対戦游玩）、CRYSTAL（Team Course 第 3 曲结算角色）、NEW / LUMINOUS 地图与 Avatar 条件，以及已滑出最近 50 曲的历史游玩记录。',
+          '可自动识别：ORIGIN 30 曲（2025/7/16 后游玩）、PARADISE 5 位作曲者曲目（2025/11/27 后游玩）、各 Gate 课题曲 Clear、STAR 银称号「ポートレイトマフィア」。',
+          '无法自动识别（必须手动勾选）：AIR（2025/8/7 后段位认定完走任意 Class 全 Course）、AMAZON（需从「お気に入り」选曲）、VERSE（需从「定番のヒット曲」选曲）、SUN（需在全国対戦游玩）、CRYSTAL（Team Course 第 3 曲结算角色）、NEW / LUMINOUS 地图与 Avatar 条件，以及已滑出最近 50 曲的历史游玩记录。',
         ],
       },
       {
@@ -106,8 +106,8 @@ const GUIDE_DATA = {
         items: [
           '「同步 NET」僅在手動點擊按鈕時執行，不會在背景定時輪詢。',
           '請注意：自動同步能取得的資訊相當有限——CHUNITHM-NET 僅保留最近 50 首遊玩紀錄（須 Standard Course）且不記錄選曲資料夾與對戰模式，因此「同步 NET」僅作輔助，無法取代全部手動勾選。',
-          '可自動辨識：ORIGIN 30 曲（2025/7/16 後遊玩）、PARADISE 5 位作曲者曲目（2025/11/27 後遊玩）、各 Gate 課題曲 Clear、AIR 段位「帶」、STAR 銀稱號「ポートレイトマフィア」。',
-          '須手動勾選：AMAZON（須從「お気に入り」資料夾選曲）、VERSE（須從「定番のヒット曲」資料夾選曲）、SUN（全國對戰遊玩）、CRYSTAL（Team Course 最終曲角色）、NEW／LUMINOUS 地圖與虛擬形象條件，以及已超出最近 50 首的舊紀錄。',
+          '可自動辨識：ORIGIN 30 曲（2025/7/16 後遊玩）、PARADISE 5 位作曲者曲目（2025/11/27 後遊玩）、各 Gate 課題曲 Clear、STAR 銀稱號「ポートレイトマフィア」。',
+          '須手動勾選：AIR（2025/8/7 後段位認定完走任一 Class 全組曲）、AMAZON（須從「お気に入り」資料夾選曲）、VERSE（須從「定番のヒット曲」資料夾選曲）、SUN（全國對戰遊玩）、CRYSTAL（Team Course 最終曲角色）、NEW／LUMINOUS 地圖與虛擬形象條件，以及已超出最近 50 首的舊紀錄。',
         ],
       },
       {
@@ -175,8 +175,8 @@ const GUIDE_DATA = {
         items: [
           '"Sync NET" runs only when you click the button (no background polling).',
           'Important: Information available via auto-sync is limited — CHUNITHM-NET only retains the latest 50 plays (Standard Course required) and does not expose folder selection or battle mode. Treat auto-sync as a helper only.',
-          'Auto-detected: ORIGIN 30 songs (played on/after 2025/7/16), PARADISE 5 composers (on/after 2025/11/27), Gate boss clears, AIR Class Band, and STAR title "ポートレイトマフィア".',
-          'Manual check required: AMAZON (Favorites folder), VERSE ("定番のヒット曲" folder), SUN (National Battle), CRYSTAL (Team Course final track character), NEW / LUMINOUS map & avatar conditions, and any plays older than the latest 50.',
+          'Auto-detected: ORIGIN 30 songs (played on/after 2025/7/16), PARADISE 5 composers (on/after 2025/11/27), Gate boss clears, and STAR title "ポートレイトマフィア".',
+          'Manual check required: AIR (Class Certification full class clear on/after 2025/8/7), AMAZON (Favorites folder), VERSE ("定番のヒット曲" folder), SUN (National Battle), CRYSTAL (Team Course final track character), NEW / LUMINOUS map & avatar conditions, and any plays older than the latest 50.',
         ],
       },
       {
@@ -245,8 +245,8 @@ const GUIDE_DATA = {
         items: [
           '「NET同期」はボタンを押した時のみ実行されます（バックグラウンドでの定期取得はありません）。',
           '注意：自動同期で取得できる情報には制限があります。CHUNITHM-NETのプレイ履歴は直近50曲のみ（スタンダードコース必須）で、選曲フォルダや対戦モードは記録されないため、補助機能としてご利用ください。',
-          '自動同期の対象：ORIGIN 30曲（2025/7/16以降）、PARADISE 5作曲者（2025/11/27以降）、各ゲート課題曲クリア、AIR（帯の所持）、STAR（称号「ポートレイトマフィア」）。',
-          '手動チェックが必要な項目：AMAZON（「お気に入り」フォルダからの選曲）、VERSE（「定番のヒット曲」フォルダからの選曲）、SUN（全国対戦）、CRYSTAL（チームコース最終曲のキャラ）、NEW / LUMINOUS のマップ・アバター条件、および直近50曲から押し出された過去のプレイ。',
+          '自動同期の対象：ORIGIN 30曲（2025/7/16以降）、PARADISE 5作曲者（2025/11/27以降）、各ゲート課題曲クリア、STAR（称号「ポートレイトマフィア」）。',
+          '手動チェックが必要な項目：AIR（2025/8/7以降のクラス認定・同CLASS全コース完走）、AMAZON（「お気に入り」フォルダからの選曲）、VERSE（「定番のヒット曲」フォルダからの選曲）、SUN（全国対戦）、CRYSTAL（チームコース最終曲のキャラ）、NEW / LUMINOUS のマップ・アバター条件、および直近50曲から押し出された過去のプレイ。',
         ],
       },
       {

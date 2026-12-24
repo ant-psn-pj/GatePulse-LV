@@ -16,7 +16,7 @@ A lightweight, zero-dependency local web app for tracking **CHUNITHM Linked VERS
 - **Draft Editing + Live Multi-Device Sync (SSE)**: Changes stay as a draft with a floating **Save / Discard** bar to prevent accidental taps while scrolling, and sync live across open devices once saved.
 - **Optional CHUNITHM-NET Manual Sync**:
   - Runs only when you click **Sync NET** or run `npm run sync` (no background polling).
-  - **Limited Coverage Notice**: Due to CHUNITHM-NET limits, auto-sync can only read the latest 50 Play Log entries (Standard Course required), Class Band, and Titles. It cannot detect Favorites/Recommended folder picks (AMAZON / VERSE), National Battle (SUN), Team Course, Avatar parts, or Map clears — treat it as an assistant and check remaining items manually.
+  - **Limited Coverage Notice**: Due to CHUNITHM-NET limits, auto-sync can only read the latest 50 Play Log entries (Standard Course required) and Titles. It cannot reliably detect Class Band completion date (AIR), Favorites/Recommended folder picks (AMAZON / VERSE), National Battle (SUN), Team Course, Avatar parts, or Map clears — treat it as an assistant and check remaining items manually.
   - **Strictly Additive**: Never overwrites existing manual checks or earlier auto checks. Items are tagged as **`Manual`** or **`Auto`**, and filtered by each Gate's release date.
 - **Local Wiki Sync**: Pure local Node.js fetcher to check for newly relaxed Gate spawn conditions or new Gates (manual **Sync Wiki** button + optional 7-day check, with domain/size/timeout guards and HTML escaping).
 - **JSON Backup**: Saved locally to `data/progress.json`, with one-click JSON export and import.
@@ -135,7 +135,7 @@ Licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)**. Free f
 - **草稿保存 + 实时多端同步（SSE）**：勾选后通过底部「保存 / 放弃」悬浮条确认写入，防止滑动误触；保存后自动实时同步至其他已打开的设备。
 - **CHUNITHM-NET 手动增量同步**：
   - 仅在点击页面「同步 NET」或运行 `npm run sync` 时登录抓取，无后台高频轮询。
-  - **能力边界说明**：受 CHUNITHM-NET 限制，自动同步仅能获取最近 50 曲 Play History（需 Standard Course）、段位「帯」与称号，无法自动识别选曲文件夹（AMAZON / VERSE）、全国対戦（SUN）、Team Course、Avatar 与地图完走进度，仅作为辅助工具，其余条件需手动勾选。
+  - **能力边界说明**：受 CHUNITHM-NET 限制，自动同步仅能获取最近 50 曲 Play History（需 Standard Course）与称号，无法可靠识别段位「帯」（AIR）、选曲文件夹（AMAZON / VERSE）、全国対戦（SUN）、Team Course、Avatar 与地图完走进度，仅作为辅助工具，其余条件需手动勾选。
   - **严格增量写入**：绝不覆盖已有的手动勾选或历史自动勾选（规避 CHUNITHM-NET Play History 50 曲上限导致的记录丢失）。
   - 画面自动以 **`手动` / `自动`** 标签区分来源，并按各 Gate 实装日期过滤有效游玩记录。
 - **Wiki 最新情报检查**：纯本地代码拉取 Wiki，自动检测 Gate 出现条件缓和公告与新增 Gate（支持手动点击「同步 Wiki」或每 7 天检查一次）。
@@ -255,7 +255,7 @@ cd GatePulse-LV
 - **保存バーによる誤操作防止・リアルタイム同期（SSE）**：変更時は下部に「保存／破棄」バーが表示され、保存すると他デバイスへ即座に反映されます。
 - **CHUNITHM-NET 手動差分同期**：
   - 画面の「NET同期」ボタンまたは `npm run sync` 実行時のみアクセスします（定期ポーリングなし）。
-  - **取得範囲の制限**：CHUNITHM-NET の仕様上、自動同期で取得できるのは直近 50 曲のプレイ履歴（スタンダードコース必須）・帯・称号のみです。選曲フォルダ（AMAZON／VERSE）・全国対戦（SUN）・チームコース・アバター・マップ完走は判定できないため、補助機能としてご利用ください。
+  - **取得範囲の制限**：CHUNITHM-NET の仕様上、自動同期で取得できるのは直近 50 曲のプレイ履歴（スタンダードコース必須）と称号のみです。クラス認定の帯（AIR）・選曲フォルダ（AMAZON／VERSE）・全国対戦（SUN）・チームコース・アバター・マップ完走は判定できないため、補助機能としてご利用ください。
   - **追記専用ルール**：既存の手動チェックや過去の自動チェックを上書き・解除しません（直近 50 曲のプレイ履歴上限対策）。
   - 画面上で **`手動` / `自動`** タグを明確に表示し、各ゲート実装日以降のプレイのみ判定します。
 - **Wiki 最新情報チェック**：ローカルの Node.js コードのみで Wiki を確認し、出現条件の緩和や新規ゲート追加を検知します（手動「Wiki同期」ボタンまたは 7 日ごとの軽量チェック）。
